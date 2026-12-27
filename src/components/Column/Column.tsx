@@ -1,4 +1,5 @@
 import type { OrderTicket } from "../../types";
+import { OrderCard } from "../OrderCard";
 import styles from "./Column.module.scss";
 
 interface ColumnProps {
@@ -16,7 +17,7 @@ export function Column({ title, list, paragraph }: ColumnProps) {
           {list.map((order) => {
             return (
               <li className={styles.orders} key={order.orderId}>
-                table number: {order.tableId}
+                <OrderCard order={order} />
               </li>
             );
           })}
