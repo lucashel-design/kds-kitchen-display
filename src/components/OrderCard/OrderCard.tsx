@@ -1,5 +1,5 @@
 import type { OrderTicket } from "../../types";
-import { ItemCard } from "../ItemCard/ItemCard";
+import { ItemCard } from "../ItemCard";
 
 import styles from "./OrderCard.module.scss";
 
