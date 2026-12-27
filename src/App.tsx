@@ -1,6 +1,7 @@
 import { sampleOrders } from "./sampleOrders";
 import { areAllDishesReady } from "./orderRules";
 import { Column } from "./components/Column";
+import styles from "./App.module.scss";
 
 function App() {
   const preparingOrders = sampleOrders.filter(
@@ -14,7 +15,7 @@ function App() {
     <>
       <h1>KDS</h1>
 
-      <div className="column-sections">
+      <div className={styles.columnSections}>
         <Column
           title={"Preparing:"}
           list={preparingOrders}
