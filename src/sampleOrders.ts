@@ -11,7 +11,8 @@ export const sampleOrders: OrderTicket[] = [
     createdAt: Date.now() - 8 * MINUTE,
     dishes: [
       { name: "Caesar Salad", quantity: 1, observations: ["no croutons"], isReady: true, station: "cold" },
-      { name: "Cheeseburger", quantity: 2, observations: ["gluten free"], isReady: false, station: "hot" },
+      { name: "Cheeseburger", quantity: 2, observations: ["gluten free", "no onion"], isReady: false, station: "hot" },
+      { name: "Cheeseburger", quantity: 1, observations: ["no onion"], isReady: true, station: "hot" },
     ],
   },
   {
