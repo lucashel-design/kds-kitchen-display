@@ -1,4 +1,6 @@
 import type { OrderTicket } from "../../types";
+import { ItemCard } from "../ItemCard/ItemCard";
+
 import styles from "./OrderCard.module.scss";
 
 interface OrderCardProps {
@@ -6,6 +8,7 @@ interface OrderCardProps {
 }
 
 export function OrderCard({ order }: OrderCardProps) {
+
   return (
     <div className={styles.orderCard}>
       <div className={styles.orderDetails}>
@@ -18,10 +21,7 @@ export function OrderCard({ order }: OrderCardProps) {
           {order.dishes.map((item, index) => {
             return (
               <li className={styles.dishItem} key={index}>
-                <div className={styles.dishCardMain}>
-                  {item.quantity} x {item.name}
-                </div>
-                <div className={styles.dishCardObs}>{item.observations}</div>
+                <ItemCard item={item} />
               </li>
             );
           })}
