@@ -1,0 +1,20 @@
+.notCrossedOut,
+.crossedOut {
+  background: none; 
+  border: none; 
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.crossedOut {
+  text-decoration: line-through;
+}
+
+.dishCardObs {
+  display: block;
+  font-style: italic;
+  font-weight: 100;
+  color: red;
+  padding: 0;
+}

@@ -1,4 +1,6 @@
 import type { OrderTicket } from "../../types";
+import { OrderCard } from "../OrderCard";
+import styles from "./Column.module.scss";
 
 interface ColumnProps {
   title: string;
@@ -8,20 +10,20 @@ interface ColumnProps {
 
 export function Column({ title, list, paragraph }: ColumnProps) {
   return (
-    <section className="column-section">
-      <h2 className="column-title">{title}</h2>
+    <section className={styles.columnSection}>
+      <h2 className={styles.columnTitle}>{title}</h2>
       {list.length !== 0 ? (
-        <ul className="column-list">
+        <ul className={styles.columnList}>
           {list.map((order) => {
             return (
-              <li className="orders" key={order.orderId}>
-                table number: {order.tableId}
+              <li className={styles.orders} key={order.orderId}>
+                <OrderCard order={order} />
               </li>
             );
           })}
         </ul>
       ) : (
-        <p className="no-orders">{paragraph}</p>
+        <p className={styles.noOrders}>{paragraph}</p>
       )}
     </section>
   );
