@@ -1,4 +1,5 @@
 import { formatWaitingTime } from "../../formatTime";
+import { getUrgency } from "../../orderRules";
 import type { OrderTicket } from "../../types";
 import { ItemCard } from "../ItemCard";
 
@@ -11,8 +12,10 @@ interface OrderCardProps {
 
 export function OrderCard({ order, now }: OrderCardProps) {
 
+  const urgency = getUrgency(order.createdAt, now);
+
   return (
-    <div className={styles.orderCard}>
+    <div className={`${styles[urgency]} ${styles.orderCard}`}>
       <div className={styles.orderDetails}>
         <p className={styles.orderDetailsTxt}>order #: {order.orderId}</p>
         <p className={styles.timer}>{formatWaitingTime(order.createdAt, now)}</p>
