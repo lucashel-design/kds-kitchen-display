@@ -1,6 +1,9 @@
 // The work station/section
 export type Station = "hot" | "cold" | "desserts";
 
+// The urgency status
+export type Urgency = "normal" | "attention" | "late";
+
 // One dish on the fixed menu
 export type MenuItem = {
   name: string;
