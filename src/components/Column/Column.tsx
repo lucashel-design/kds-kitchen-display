@@ -6,9 +6,10 @@ interface ColumnProps {
   title: string;
   list: OrderTicket[];
   paragraph: string;
+  now: number;
 }
 
-export function Column({ title, list, paragraph }: ColumnProps) {
+export function Column({ title, list, paragraph, now }: ColumnProps) {
   return (
     <section className={styles.columnSection}>
       <h2 className={styles.columnTitle}>{title}</h2>
@@ -17,7 +18,7 @@ export function Column({ title, list, paragraph }: ColumnProps) {
           {list.map((order) => {
             return (
               <li className={styles.orders} key={order.orderId}>
-                <OrderCard order={order} />
+                <OrderCard order={order} now={now} />
               </li>
             );
           })}
