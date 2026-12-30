@@ -7,6 +7,10 @@
   cursor: pointer;
 }
 
+.crossedOut:disabled {
+  cursor: not-allowed;
+}
+
 .crossedOut {
   text-decoration: line-through;
 }
